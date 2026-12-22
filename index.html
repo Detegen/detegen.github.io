@@ -22,7 +22,7 @@ a{color:var(--blue)}:focus-visible{outline:3px solid var(--blue);outline-offset:
 nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:12px}nav a{color:var(--ink);text-decoration:none;min-height:44px;display:flex;align-items:center}nav a:hover{color:var(--blue)}
 .hero{background:var(--sky);padding-block:16px 0;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 16px);overflow:hidden}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:24px}
-.top p{font-size:19px;margin:16px 0 26px}.hero svg{display:block;width:100%;height:auto}
+.top p{font-size:19px;margin:16px 0 26px}.hero svg{display:block;width:100%;height:auto;overflow:visible}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:24px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
 .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}
 .games h3{margin:18px 0 6px}
@@ -37,6 +37,13 @@ button{font:inherit;color:var(--ink);background:none;border:1.5px solid var(--so
 footer{background:var(--sky)}footer h2{margin-bottom:14px}footer p{margin-bottom:22px}
 @media(max-width:640px){.top,.games{grid-template-columns:minmax(0,1fr)}.top{gap:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+[hidden]{display:none!important}
+.pickable{cursor:pointer;outline:2px dashed var(--blue);outline-offset:-2px}.pickable.over{outline-width:5px}
+.shot>.tools,.clip>.tools{position:absolute;top:10px;right:10px;width:auto;height:auto;display:flex;gap:8px}.tools button{background:var(--bg);font-size:15px}
+.busy{opacity:.55;pointer-events:none}
+input{font:inherit;color:inherit;width:100%;min-height:46px;padding:8px 12px;border:1.5px solid var(--soft);border-radius:12px;background:var(--bg)}
+#edit{max-width:640px;margin-top:36px}#edit h3{margin-bottom:10px}#edit ol{padding-left:22px;color:var(--soft)}#edit form{display:grid;gap:14px;margin-top:16px}#edit .ck{display:flex;gap:10px;align-items:center}#edit .ck input{width:20px;min-height:20px}
+#say{position:fixed;left:50%;translate:-50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;max-width:calc(100vw - 32px);width:max-content}
 </style>
 </head>
 <body>
@@ -56,18 +63,59 @@ footer{background:var(--sky)}footer h2{margin-bottom:14px}footer p{margin-bottom
 <div class="head"><h2>Clips</h2><div><button id="prev">Previous</button> <button id="next">Next</button></div></div>
 <div class="row" id="c" tabindex="0" aria-label="Clips"></div></div></section>
 </main>
-<footer class="band" id="contact"><div class="in"><h2>Find me on TikTok</h2><p>New anime edits go up at @deteredit_s.</p><a class="btn" href="https://www.tiktok.com/@deteredit_s">Open TikTok</a></div></footer>
+<footer class="band" id="contact"><div class="in"><h2>Find me on TikTok</h2><p>New anime edits go up at @deteredit_s.</p><a class="btn" href="https://www.tiktok.com/@deteredit_s">Open TikTok</a>
+<p style="margin:28px 0 0"><a href="#edit" id="el">Edit site</a></p>
+<div id="edit" hidden><h3>Edit site</h3>
+<div id="out"><p>For the site's owner. You need a GitHub token that can change only this site.</p>
+<ol><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub's new token page</a> and give it a name and an expiry date.</li><li>Under Repository access, choose Only select repositories, then detegen.github.io.</li><li>Under Permissions, add Contents and set it to Read and write.</li><li>Generate the token, copy it and paste it here.</li></ol>
+<form id="tf"><label>GitHub token<input id="tk" type="password" autocomplete="off" required></label><label class="ck"><input type="checkbox" id="rm">Remember on this device</label><div><button>Start editing</button></div></form></div>
+<div id="inn" hidden><p>Editing is on. Click any slot above, or drop a file on it. Images, MP4 and WebM, up to 25 MB each.</p><button id="lo">Stop editing</button></div></div>
+<input type="file" id="fi" hidden accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm">
+<div id="say" role="status" hidden></div></div></footer>
 
 <script>{
-// Set src to a published file path to fill a slot.
+// Slots are filled from media.json, which edit mode writes.
 const games=[
  {name:'Tower Dungeon',text:'A tower-climbing dungeon combat game. In development.',src:''},
  {name:'Mundane Job Simulator',text:'A Roblox game with music I composed myself.',src:''}];
 const clips=[{name:'Clip 1',src:''},{name:'Clip 2',src:''},{name:'Clip 3',src:''},{name:'Clip 4',src:''},{name:'Clip 5',src:''}];
 const slot=(t,d)=>`<div class="slot"><svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">${d}</svg>${t}</div>`;
 const pic='<rect x="5" y="10" width="42" height="32" rx="5"/><circle cx="17" cy="21" r="4"/><path d="M6 38l13-10 8 6 9-10 11 11"/>',play='<circle cx="26" cy="26" r="21"/><path d="M21 17l15 9-15 9z"/>';
-g.innerHTML=games.map(x=>`<article><div class="shot">${x.src?`<img src="${x.src}" alt="${x.name} screenshot">`:slot('Screenshot coming soon',pic)}</div><h3>${x.name}</h3><p>${x.text}</p></article>`).join('');
-c.innerHTML=clips.map(x=>`<div class="clip">${x.src?`<video src="${x.src}" controls playsinline preload="metadata" aria-label="${x.name}"></video>`:slot('Clip coming soon',play)}</div>`).join('');
+const $=i=>document.getElementById(i),REPO='https://api.github.com/repos/Detegen/detegen.github.io';
+let media={},token='',seen={},timer;
+const box=(id,name,cls,word,ic)=>{const m=media[id],u=seen[id]||(m&&/^media\/[\w.-]+$/.test(m.src)?m.src:''),v=m?.type==='video';
+ return `<div class="${cls}${token&&!u?' pickable':''}" data-s="${id}"${token&&!u?` role="button" tabindex="0" aria-label="Add a file to ${name}"`:''}>${u?(v?`<video src="${u}" controls playsinline preload="metadata" aria-label="${name}"></video>`:`<img src="${u}" alt="${name}">`)+(token?'<div class="tools"><button data-a="swap">Replace</button><button data-a="del">Remove</button></div>':''):slot(token?'Click to add a file':word,ic)}</div>`};
+const draw=()=>{const x=c.scrollLeft;g.innerHTML=games.map((q,i)=>`<article>${box('g'+i,q.name+' screenshot','shot','Screenshot coming soon',pic)}<h3>${q.name}</h3><p>${q.text}</p></article>`).join('');
+ c.innerHTML=clips.map((q,i)=>box('c'+i,q.name,'clip','Clip coming soon',play)).join('');c.scrollLeft=x;$('out').hidden=!!token;$('inn').hidden=!token};
+const say=(t,keep)=>{clearTimeout(timer);$('say').textContent=t;$('say').hidden=false;if(!keep)timer=setTimeout(()=>$('say').hidden=true,7000)};
+const api=async(p,method='GET',body)=>{const q=await fetch(REPO+p+(method==='GET'?'?t='+Date.now():''),{method,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});if(!q.ok)throw Object.assign(new Error,{status:q.status});return q.json()};
+const why=e=>e.status===401?'GitHub didn’t accept that token. It may have expired.':e.status===403||e.status===404?'That token can’t change this site. Check its repository and Contents permission.':'That didn’t work. Check your connection and try again.';
+const list=async()=>{try{const f=await api('/contents/media.json');return{sha:f.sha,data:JSON.parse(atob(f.content.replace(/\s/g,'')))}}catch(e){if(e.status===404)return{data:{}};throw e}};
+const commit=async(id,entry)=>{const f=await list(),old=f.data[id];if(entry)f.data[id]=entry;else delete f.data[id];
+ await api('/contents/media.json','PUT',{message:(entry?'Add ':'Remove ')+id,content:btoa(JSON.stringify(f.data,null,1)),...(f.sha&&{sha:f.sha})});media=f.data;
+ if(old&&/^media\/[\w.-]+$/.test(old.src))try{const o=await api('/contents/'+old.src);await api('/contents/'+old.src,'DELETE',{message:'Remove old file',sha:o.sha})}catch{}};
+const EXT={'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/gif':'gif','video/mp4':'mp4','video/webm':'webm'};
+let work=false;
+const lock=b=>{work=b;document.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('busy',b))};
+const add=async(id,f)=>{if(!f||work)return;const x=EXT[f.type];if(!x)return say('Use a PNG, JPG, WebP, GIF, MP4 or WebM file.');if(f.size>25*1048576)return say('That file is over 25 MB. Shorten or compress it first.');
+ lock(true);say('Uploading…',true);try{const b=await new Promise((y,n)=>{const q=new FileReader;q.onload=()=>y(q.result.split(',')[1]);q.onerror=n;q.readAsDataURL(f)}),src=`media/${id}-${Date.now()}.${x}`;
+ await api('/contents/'+src,'PUT',{message:'Upload '+src,content:b});await commit(id,{src,type:f.type.split('/')[0]});seen[id]=URL.createObjectURL(f);say('Saved. Visitors will see it in a minute or two.')}catch(e){say(why(e))}lock(false);draw()};
+let target='',arm='';
+const choose=id=>{if(work)return;target=id;$('fi').value='';$('fi').click()};
+$('fi').onchange=()=>add(target,$('fi').files[0]);
+document.querySelector('main').addEventListener('click',async e=>{const b=e.target.closest('[data-s]');if(!token||!b)return;const id=b.dataset.s,a=e.target.dataset.a;
+ if(a==='del'){if(arm!==id){arm=id;e.target.textContent='Really remove?';return}arm='';lock(true);say('Removing…',true);try{await commit(id);delete seen[id];say('Removed. The live site updates in a minute or two.')}catch(x){say(why(x))}lock(false);draw()}
+ else if(a==='swap'||b.classList.contains('pickable'))choose(id)});
+document.querySelector('main').addEventListener('keydown',e=>{if(token&&e.target.matches('.pickable')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();choose(e.target.dataset.s)}});
+for(const t of['dragover','dragleave','drop'])document.addEventListener(t,e=>{if(!token)return;e.preventDefault();const b=e.target.closest?.('[data-s]');document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));if(b&&t==='dragover')b.classList.add('over');if(b&&t==='drop')add(b.dataset.s,e.dataTransfer.files[0])});
+const start=async(t,keep)=>{token=t;try{await api('');media=(await list()).data;try{(keep?localStorage:sessionStorage).setItem('edit-token',t)}catch{}draw();return true}catch(e){token='';if(e.status===401)forget();say(why(e));draw()}};
+const forget=()=>{try{localStorage.removeItem('edit-token');sessionStorage.removeItem('edit-token')}catch{}};
+$('tf').onsubmit=async e=>{e.preventDefault();const t=$('tk').value.trim(),k=$('rm').checked;$('tk').value='';if(await start(t,k)){say('Editing is on.');$('games').scrollIntoView()}};
+$('lo').onclick=()=>{token='';forget();draw();say('Editing is off.')};
+const panel=()=>{if(location.hash==='#edit'){$('edit').hidden=false;$('edit').scrollIntoView()}};addEventListener('hashchange',panel);$('el').onclick=()=>setTimeout(panel);
+draw();panel();
+(async()=>{try{const q=await fetch('media.json?t='+Date.now());if(q.ok){media=await q.json();draw()}}catch{}
+ let t='',k=false;try{t=sessionStorage.getItem('edit-token')||'';if(!t){t=localStorage.getItem('edit-token')||'';k=!!t}}catch{}if(t)start(t,k)})();
 const go=d=>c.scrollBy({left:d*290,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 prev.onclick=()=>go(-1);next.onclick=()=>go(1);
 c.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&e.target===c){e.preventDefault();go(d)}};
