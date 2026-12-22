@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>deteredit_s portfolio</title>
-<meta name="description" content="A personal portfolio website for deteredit_s, showing Roblox game screenshots and vertical anime edit clips. Visitors browse the games, look through the clips and follow a link to TikTok. Clean white page with large blue soap bubbles; also called a showcase, gallery or creator site.">
+<meta name="description" content="A personal portfolio website for deteredit_s, showing Roblox game screenshots and anime edit clips. Visitors browse the games, look through the clips and follow a link to TikTok. Clean white, black and grey page with large soap bubbles; also called a showcase, gallery or creator site.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
 <style>
 body{margin:0}img{max-width:100%}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1626);--ink:light-dark(#0f1c33,#eef4ff);--soft:light-dark(#4d5b75,#a9b8d2);--sky:light-dark(#d9ecff,#14294a);--blue:light-dark(#1557d6,#8ab8ff);--slot:light-dark(#eaf4ff,#182f54)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--soft:light-dark(#555,#b5b5b5);--sky:light-dark(#e4e4e4,#1c1c1c);--blue:light-dark(#000,#fff);--slot:light-dark(#efefef,#262626)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px;scroll-behavior:smooth}
@@ -26,9 +26,10 @@ nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:12px}nav a{color:var(
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:24px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
 .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}
 .games h3{margin:18px 0 6px}
-.shot{aspect-ratio:16/9}.clip{aspect-ratio:9/16;flex:0 0 min(270px,70vw);scroll-snap-align:start}
+.shot{aspect-ratio:16/9}.clip{aspect-ratio:16/9;flex:0 0 min(520px,84vw);scroll-snap-align:start}
 .shot,.clip{background:var(--slot);border-radius:14px;overflow:hidden;position:relative}
 .shot>*,.clip>*{width:100%;height:100%;object-fit:cover;display:block}
+.clip>video{object-fit:contain;background:#000}
 .slot{display:grid;place-content:center;justify-items:center;gap:12px;color:var(--soft);font-size:15px}
 .slot svg{width:52px;height:52px}
 .row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
@@ -52,7 +53,7 @@ input{font:inherit;color:inherit;width:100%;min-height:46px;padding:8px 12px;bor
 <nav><a href="#games">Games</a><a href="#clips">Clips</a><a href="#contact">Contact</a></nav>
 <div class="top"><div><h1>deteredit_s</h1><p>I make Roblox games and anime edits.</p><a class="btn" href="#games">See the work</a></div>
 <svg viewBox="0 0 600 440" aria-hidden="true">
-<defs><radialGradient id="b" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#8cc4ff" stop-opacity=".45"/><stop offset=".85" stop-color="#3f86f5" stop-opacity=".6"/><stop offset="1" stop-color="#ff9fcf" stop-opacity=".8"/></radialGradient>
+<defs><radialGradient id="b" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#bdbdbd" stop-opacity=".5"/><stop offset=".85" stop-color="#6e6e6e" stop-opacity=".65"/><stop offset="1" stop-color="#2b2b2b" stop-opacity=".8"/></radialGradient>
 <g id="u"><circle r="100" fill="url(#b)"/><path d="M-72-28A78 78 0 0 1-22-74" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/><circle cx="-76" cy="-4" r="6" fill="#fff"/><path d="M80 22A83 83 0 0 1 32 77" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></g></defs>
 <use href="#u" transform="translate(330 235) scale(1.65)"/><use href="#u" transform="translate(130 330) scale(.85)"/><use href="#u" transform="translate(525 385) scale(.95)"/><use href="#u" transform="translate(125 135) scale(.42)"/><use href="#u" transform="translate(535 95) scale(.5)"/><use href="#u" transform="translate(215 45) scale(.2)"/><use href="#u" transform="translate(45 215) scale(.18)"/>
 </svg></div></div></header>
@@ -116,7 +117,7 @@ const panel=()=>{if(location.hash==='#edit'){$('edit').hidden=false;$('edit').sc
 draw();panel();
 (async()=>{try{const q=await fetch('media.json?t='+Date.now());if(q.ok){media=await q.json();draw()}}catch{}
  let t='',k=false;try{t=sessionStorage.getItem('edit-token')||'';if(!t){t=localStorage.getItem('edit-token')||'';k=!!t}}catch{}if(t)start(t,k)})();
-const go=d=>c.scrollBy({left:d*290,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const go=d=>c.scrollBy({left:d*(c.firstElementChild.offsetWidth+20),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 prev.onclick=()=>go(-1);next.onclick=()=>go(1);
 c.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&e.target===c){e.preventDefault();go(d)}};
 }</script>
