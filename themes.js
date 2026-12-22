@@ -10,7 +10,7 @@ const LOOKS={
  seraph:['Seraph','#14110d','#f6efdf','#cbc1ab','#211d18','#e9b94a','#2a251d','dark','Grenze Gotisch:wght@700','#f7f0e0','lace'],
  crystal:['Crystal','#f3fffb','#06352f','#2d5c54','#a8ecd8','#006b5c','#d3f7ec','light','Comfortaa:wght@700','#ffffff','paper']};
 // Add a name here and it shows in the footer under that theme, for example midnight:'Drawings by ...'
-const CREDITS={midnight:'Includes art by Dostine.',crystal:'Includes art by @mozuku1012.'};
+const CREDITS={midnight:'Includes art by Dostine.',crystal:''};
 // section, piece number, place, width in px, tilt, large screens only
 const BITS=[
  ['.hero',6,'left:-22px;bottom:-104px',170,-8,1],['.hero',4,'left:27%;bottom:-98px',150,9,1],
@@ -19,10 +19,10 @@ const BITS=[
  ['#clips',7,'left:max(210px,22%);top:-64px',170,8,1],['#clips',1,'left:47%;top:-58px',170,-12,1],['#clips',2,'right:-46px;bottom:4%',190,-10,1],['#clips',6,'left:-64px;bottom:-30px',220,9,1],
  ['footer',3,'right:24%;top:12%',330,-7],['footer',5,'right:4%;top:6%',250,9],['footer',2,'right:30%;bottom:9%',250,6],['footer',7,'right:13%;bottom:5%',260,-6],['footer',1,'right:-18px;bottom:16%',210,14]];
 const css=document.createElement('style');
-css.textContent=Object.entries(LOOKS).map(([k,[,bg,ink,soft,sky,blue,slot,sc,font,pp,tex]])=>`:root[data-look=${k}]{--pp:${pp};--pt:${k==='mono'?'light-dark(#fff,#111)':'#141414'};--ts:${tex==='paper'?'700px':tex==='lace'?'520px':'cover'};--tex:url(art/tex-${tex}.webp?v=4)${font?`;color-scheme:${sc};--bg:${bg};--ink:${ink};--soft:${soft};--sky:${sky};--blue:${blue};--slot:${slot}`:''}}`+(font?`:root[data-look=${k}] :is(h1,h2){font-family:'${font.split(':')[0]}',Outfit,serif;font-weight:${font.includes('700')?700:400};letter-spacing:0;line-height:1.15}`:'')).join('')+`
+css.textContent=Object.entries(LOOKS).map(([k,[,bg,ink,soft,sky,blue,slot,sc,font,pp,tex]])=>`:root[data-look=${k}]{--pp:${pp};--pt:${k==='mono'?'light-dark(#fff,#111)':'#141414'};--ts:${tex==='paper'?'700px':tex==='lace'?'520px':'cover'};--tex:url(art/tex-${tex}.webp?v=5)${font?`;color-scheme:${sc};--bg:${bg};--ink:${ink};--soft:${soft};--sky:${sky};--blue:${blue};--slot:${slot}`:''}}`+(font?`:root[data-look=${k}] :is(h1,h2){font-family:'${font.split(':')[0]}',Outfit,serif;font-weight:${font.includes('700')?700:400};letter-spacing:0;line-height:1.15}`:'')).join('')+`
 html{overflow-x:clip}body::before,.hero::before,footer::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--tex) center/var(--ts);opacity:.09;pointer-events:none}.hero::before,footer::before{position:absolute;z-index:0;opacity:.13}
 .band{position:relative}
-:root:is([data-look=crystal],[data-look=seraph]) #games::before{content:'';position:absolute;z-index:0;inset:-20px 0 auto;height:150px;background:var(--hang) center top/1200px 150px repeat-x;pointer-events:none;filter:drop-shadow(0 4px 4px #0005)}:root[data-look=crystal]{--hang:url(art/crystal-hang.webp?v=4)}:root[data-look=seraph]{--hang:url(art/seraph-hang.webp?v=4)}:root:is([data-look=crystal],[data-look=seraph]) #games{padding-top:clamp(140px,13vw,168px)}
+:root[data-look=seraph] #games::before{content:'';position:absolute;z-index:0;inset:-20px 0 auto;height:150px;background:var(--hang) center top/1200px 150px repeat-x;pointer-events:none;filter:drop-shadow(0 4px 4px #0005)}:root[data-look=seraph]{--hang:url(art/seraph-hang.webp?v=5)}:root[data-look=seraph] #games{padding-top:clamp(140px,13vw,168px)}
 .band>.in{position:relative;z-index:1}.hero{overflow:visible;z-index:3}
 .hero>.bit{max-width:none;max-height:none;height:150px}.hero svg{display:none!important}.top{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}.hero h1{font-size:clamp(42px,6vw,76px)}
 #art{display:block;height:auto;width:calc(100% + 3vw);max-width:none;aspect-ratio:1320/968;margin:-14px -3vw -58px 0}
@@ -34,7 +34,7 @@ html{overflow-x:clip}body::before,.hero::before,footer::before{content:'';positi
 main h2,footer h2{display:inline-block;background:var(--pp);color:var(--pt);padding:10px 24px 12px 20px;rotate:-1.6deg;clip-path:polygon(0 9%,4% 3%,13% 7%,27% 0,41% 6%,58% 1%,73% 7%,88% 2%,100% 8%,98% 38%,100% 66%,97% 95%,84% 91%,69% 99%,52% 93%,35% 100%,19% 94%,6% 99%,1% 72%,2% 40%)}
 .shot,.clip{border:9px solid var(--pp);border-radius:3px;box-shadow:0 8px 22px #0004}.clip{margin:14px 0 18px}
 #g article{position:relative;transition:rotate .25s}#g article:nth-child(odd){rotate:-.9deg}#g article:nth-child(even){rotate:.8deg}#g article:hover{rotate:0deg}
-#g article::before{content:'';position:absolute;z-index:1;top:-19px;left:calc(50% - 62px);width:124px;height:34px;background:url(art/tape.webp?v=4) center/100% 100%;rotate:-3deg;filter:drop-shadow(0 1px 1px #0006)}#g article:nth-child(even)::before{rotate:4deg;left:20%}
+#g article::before{content:'';position:absolute;z-index:1;top:-19px;left:calc(50% - 62px);width:124px;height:34px;background:url(art/tape.webp?v=5) center/100% 100%;rotate:-3deg;filter:drop-shadow(0 1px 1px #0006)}#g article:nth-child(even)::before{rotate:4deg;left:20%}
 #games{padding-top:clamp(76px,9vw,112px)}footer.band{padding-top:clamp(70px,8vw,110px);overflow:hidden;min-height:480px}footer .in p,footer .in ol{position:relative}#credit{font-size:15px;margin:18px 0 0}
 #lookb{margin-left:auto;background:var(--pp);color:var(--pt);border-color:var(--pp)}#looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;padding:14px;margin-bottom:16px;background:var(--bg);border-radius:6px;position:relative;z-index:2}
 #looks button{display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:6px;min-height:58px;text-align:left}#looks button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-1px}
@@ -45,9 +45,9 @@ main h2,footer h2{display:inline-block;background:var(--pp);color:var(--pt);padd
 let look='mono';try{look=localStorage.getItem(NS)||'mono'}catch{}if(!LOOKS[look])look='mono';
 let ready=false;
 const $=s=>document.querySelector(s);
-const wear=(k,save)=>{look=k;root.dataset.look=k;root.style.setProperty('--strip',`url(art/${k}-strip.webp?v=4)`);const font=LOOKS[k][8];
+const wear=(k,save)=>{look=k;root.dataset.look=k;root.style.setProperty('--strip',`url(art/${k}-strip.webp?v=5)`);const font=LOOKS[k][8];
  if(font&&!document.getElementById('font-'+k)){const l=document.createElement('link');l.id='font-'+k;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+font.replace(/ /g,'+')+'&display=swap';document.head.append(l)}
- if(ready){$('#art').src=`art/${k}-hero.webp?v=4`;document.querySelectorAll('.bit').forEach(b=>b.src=`art/${k}-${b.dataset.n}.webp?v=4`);$('#credit').textContent=CREDITS[k]||'';$('#credit').hidden=!CREDITS[k];
+ if(ready){$('#art').src=`art/${k}-hero.webp?v=5`;document.querySelectorAll('.bit').forEach(b=>b.src=`art/${k}-${b.dataset.n}.webp?v=5`);$('#credit').textContent=CREDITS[k]||'';$('#credit').hidden=!CREDITS[k];
   document.querySelectorAll('#looks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
  if(save)try{localStorage.setItem(NS,k)}catch{}};
 wear(look);
@@ -63,6 +63,6 @@ addEventListener('DOMContentLoaded',()=>{document.head.append(css);
  $('footer .in').insertAdjacentHTML('beforeend','<p id="credit" hidden></p>');
  const nav=$('nav');nav.insertAdjacentHTML('beforeend','<button id="lookb" aria-expanded="false" aria-controls="looks">Theme</button>');
  nav.insertAdjacentHTML('afterend',`<div id="looks" hidden>${Object.entries(LOOKS).map(([k,v])=>`<button data-k="${k}"><i></i>${v[0]}</button>`).join('')}</div>`);
- const b=$('#lookb'),p=$('#looks');b.onclick=()=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden);p.querySelectorAll('button').forEach(q=>q.querySelector('i').style.backgroundImage=`url(art/${q.dataset.k}-3.webp?v=4)`)};
+ const b=$('#lookb'),p=$('#looks');b.onclick=()=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden);p.querySelectorAll('button').forEach(q=>q.querySelector('i').style.backgroundImage=`url(art/${q.dataset.k}-3.webp?v=5)`)};
  p.onclick=e=>{const t=e.target.closest('button');if(t)wear(t.dataset.k,true)};ready=true;wear(look)});
 }
